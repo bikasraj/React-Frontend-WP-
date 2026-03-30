@@ -1,0 +1,186 @@
+/* React Frontend WP — Frontend Styles */
+
+/* ─── Progress Bar ────────────────────────────────────── */
+#rfwp-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+#rfwp-progress-bar.rfwp-progress--active {
+    opacity: 1;
+}
+#rfwp-progress-inner {
+    height: 100%;
+    width: 0%;
+    background: var(--rfwp-progress-color, #6c63ff);
+    border-radius: 0 2px 2px 0;
+    box-shadow: 0 0 8px var(--rfwp-progress-color, #6c63ff);
+    transition: width 0.25s ease, background 0.2s;
+}
+
+/* ─── Preloader Overlay ───────────────────────────────── */
+#rfwp-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rfwp-preloader-bg, #ffffff);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--rfwp-speed, 300ms) ease;
+    will-change: opacity;
+}
+#rfwp-preloader.rfwp-preloader--visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ─── Page content transition ─────────────────────────── */
+#rfwp-content-wrap {
+    transition: opacity var(--rfwp-speed, 300ms) ease;
+}
+#rfwp-content-wrap.rfwp-fade-out {
+    opacity: 0;
+}
+
+/* ─── Spinner ─────────────────────────────────────────── */
+.rfwp-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(0, 0, 0, 0.08);
+    border-top-color: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 50%;
+    animation: rfwp-spin 0.8s linear infinite;
+}
+
+/* ─── Dots ────────────────────────────────────────────── */
+.rfwp-dots {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.rfwp-dots span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 50%;
+    animation: rfwp-bounce 0.7s ease-in-out infinite alternate;
+}
+.rfwp-dots span:nth-child(2) { animation-delay: 0.15s; }
+.rfwp-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ─── Bar ─────────────────────────────────────────────── */
+.rfwp-bar-loader {
+    width: 140px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.rfwp-bar-loader__fill {
+    height: 100%;
+    background: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 5px;
+    animation: rfwp-bar-slide 1.4s ease-in-out infinite;
+    transform-origin: left;
+}
+
+/* ─── Pulse ───────────────────────────────────────────── */
+.rfwp-pulse {
+    width: 44px;
+    height: 44px;
+    background: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 50%;
+    animation: rfwp-pulse-anim 1.1s ease-in-out infinite;
+}
+
+/* ─── Ring ────────────────────────────────────────────── */
+.rfwp-ring {
+    width: 44px;
+    height: 44px;
+    position: relative;
+}
+.rfwp-ring div {
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-top-color: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 50%;
+    animation: rfwp-spin linear infinite;
+}
+.rfwp-ring div:nth-child(1) { animation-duration: 0.9s; opacity: 1.0; }
+.rfwp-ring div:nth-child(2) { animation-duration: 1.1s; opacity: 0.7; inset: 5px; }
+.rfwp-ring div:nth-child(3) { animation-duration: 1.3s; opacity: 0.5; inset: 10px; }
+.rfwp-ring div:nth-child(4) { animation-duration: 1.5s; opacity: 0.3; inset: 15px; }
+
+/* ─── Ripple ──────────────────────────────────────────── */
+.rfwp-ripple {
+    width: 50px;
+    height: 50px;
+    position: relative;
+}
+.rfwp-ripple div {
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 50%;
+    animation: rfwp-ripple-anim 1.6s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+.rfwp-ripple div:nth-child(2) { animation-delay: -0.8s; }
+
+/* ─── Logo Preloader ──────────────────────────────────── */
+.rfwp-logo-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+.rfwp-logo-loader img {
+    max-width: 120px;
+    max-height: 60px;
+    object-fit: contain;
+}
+.rfwp-logo-loader__bar {
+    width: 100px;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.rfwp-logo-loader__bar div {
+    height: 100%;
+    background: var(--rfwp-preloader-color, #6c63ff);
+    border-radius: 3px;
+    animation: rfwp-bar-slide 1.4s ease-in-out infinite;
+}
+
+/* ─── Keyframes ───────────────────────────────────────── */
+@keyframes rfwp-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes rfwp-bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+}
+@keyframes rfwp-bar-slide {
+    0%   { width: 0%;   margin-left: 0; }
+    50%  { width: 60%;  margin-left: 30%; }
+    100% { width: 0%;   margin-left: 100%; }
+}
+@keyframes rfwp-pulse-anim {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.3); opacity: 0.5; }
+}
+@keyframes rfwp-ripple-anim {
+    0%   { transform: scale(0.2); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
